@@ -81,6 +81,7 @@ recordings/
 /docflow-next/.playwright/
 /docflow-next/blob-report/
 
-# Legacy architecture images kept locally, not in the GitHub repository
+# Architecture and presentation images kept locally, not in the GitHub repository
 /arq em portugues.jpeg
 /estilo drawio.jpeg
+/arquitetura.jpeg
