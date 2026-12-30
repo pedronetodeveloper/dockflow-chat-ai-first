@@ -1,0 +1,86 @@
+# JavaScript and Next.js generated artifacts
+/docflow-next/node_modules/
+/docflow-next/.next/
+/docflow-next/*.tsbuildinfo
+
+# Test and coverage output
+/docflow-next/test-results/
+/docflow-next/playwright-report/
+/docflow-next/coverage/
+
+# Local tooling generated artifacts
+/.impeccable/
+/docflow-next/.impeccable/
+
+# Python generated artifacts and virtual environments
+/docflow-backend/**/__pycache__/
+/docflow-backend/**/*.py[cod]
+/docflow-backend/.pytest_cache/
+/docflow-backend/.mypy_cache/
+/docflow-backend/.ruff_cache/
+/docflow-backend/.venv/
+/docflow-backend/venv/
+
+/docflow-chat-gateway/**/__pycache__/
+/docflow-chat-gateway/**/*.py[cod]
+/docflow-chat-gateway/.pytest_cache/
+/docflow-chat-gateway/.mypy_cache/
+/docflow-chat-gateway/.ruff_cache/
+/docflow-chat-gateway/.venv/
+/docflow-chat-gateway/venv/
+/docflow-chat-gateway/agent/.pytest_cache/
+/docflow-chat-gateway/agent/.mypy_cache/
+/docflow-chat-gateway/agent/.ruff_cache/
+/docflow-chat-gateway/agent/.venv/
+/docflow-chat-gateway/agent/venv/
+/docflow-chat-gateway/moderation/.pytest_cache/
+/docflow-chat-gateway/moderation/.mypy_cache/
+/docflow-chat-gateway/moderation/.ruff_cache/
+/docflow-chat-gateway/moderation/.venv/
+/docflow-chat-gateway/moderation/venv/
+
+/docflow-mcp-server/**/__pycache__/
+/docflow-mcp-server/**/*.py[cod]
+/docflow-mcp-server/.pytest_cache/
+/docflow-mcp-server/.mypy_cache/
+/docflow-mcp-server/.ruff_cache/
+/docflow-mcp-server/.venv/
+/docflow-mcp-server/venv/
+
+# OS and editor local noise
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+
+# Logs, recordings and temporary artifacts
+*.log
+logs/
+tmp/
+temp/
+*.mov
+*.mp4
+*.webm
+*.avi
+captures/
+recordings/
+
+# Playwright and local caches
+/docflow-next/.cache/
+/docflow-next/.playwright/
+/docflow-next/blob-report/
+
+# Legacy architecture images kept locally, not in the GitHub repository
+/arq em portugues.jpeg
+/estilo drawio.jpeg

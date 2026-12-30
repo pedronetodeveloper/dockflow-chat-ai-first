@@ -1,0 +1,81 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  opensearch:
+    image: opensearchproject/opensearch:2.19.1
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+
+  # mongo:7 runs as a single-node replica set (rs0) to support ACID multi-document transactions.
+  mongo:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--eval",
+          "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] }).ok }",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  web:
+    build:
+      context: ./docflow-next
+      dockerfile: Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      OPENSEARCH_URL: http://opensearch:9200
+      OPENSEARCH_RAG_ENABLED: "1"
+      OPENSEARCH_RAG_DIMENSIONS: "768"
+      GOOGLE_API_KEY: "${GOOGLE_API_KEY:-}"
+      GOOGLE_GENERATIVE_AI_API_KEY: "${GOOGLE_GENERATIVE_AI_API_KEY:-}"
+      GOOGLE_EMBEDDING_MODEL: "${GOOGLE_EMBEDDING_MODEL:-gemini-embedding-001}"
+      MONGODB_URI: mongodb://mongo:27017/docflow?replicaSet=rs0
+      MONGODB_DB: docflow
+      # DOCFLOW_MEMORY_STUB=0 uses MongoDB + Redis persistently (DOCFLOW_MEMORY_STUB=1 is forbidden in NODE_ENV=production).
+      DOCFLOW_MEMORY_STUB: "0"
+      DOCFLOW_MONGO_TRANSACTIONS: "required"
+      DOCFLOW_DEFAULT_COMPANY_ID: "default"
+      DOCFLOW_DEFAULT_RECRUITER_ID: "MR.ROBOT"
+      DOCFLOW_LLM_STUB: "1"
+      DOCFLOW_MODERATION_STUB: "1"
+      # Supply secrets via .env or environment (never hardcode real secrets here).
+      DOCFLOW_AUTH_SECRET: "${DOCFLOW_AUTH_SECRET:?DOCFLOW_AUTH_SECRET is required}"
+      DOCFLOW_CREDENTIALS_KEY: "${DOCFLOW_CREDENTIALS_KEY:?DOCFLOW_CREDENTIALS_KEY is required}"
+      # Optional signed reverse-proxy header auth (do not enable without proxy HMAC secret):
+      # DOCFLOW_TRUST_PROXY_HEADERS: "1"
+      # DOCFLOW_PROXY_HMAC_SECRET: "<hmac-secret-for-proxy-headers>"
+      # For local non-production dev only (forbidden when NODE_ENV=production):
+      # DOCFLOW_ALLOW_DEV_AUTH: "1"
+    depends_on:
+      redis:
+        condition: service_started
+      opensearch:
+        condition: service_started
+      mongo:
+        condition: service_healthy
+    ports:
+      - "5173:3000"
+
+volumes:
+  mongo_data:
+  opensearch_data:

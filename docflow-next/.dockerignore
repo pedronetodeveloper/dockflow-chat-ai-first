@@ -1,0 +1,14 @@
+node_modules
+.next
+coverage
+blob-report
+playwright-report
+test-results
+.env
+.env.*
+!.env.example
+*.log
+*.mov
+*.mp4
+*.webm
+*.avi
